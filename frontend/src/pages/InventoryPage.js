@@ -96,10 +96,8 @@ const InventoryPage = () => {
             <p className="text-gray-600 mt-1">Materials, stock tracking & transactions</p>
           </div>
           <div className="flex space-x-2">
+            <Button onClick={() => setIsDialogOpen(true)} data-testid="add-material-btn"><Plus className="w-4 h-4 mr-2" /> Add Material</Button>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button data-testid="add-material-btn"><Plus className="w-4 h-4 mr-2" /> Add Material</Button>
-              </DialogTrigger>
               <DialogContent>
                 <DialogHeader><DialogTitle>Add New Material</DialogTitle></DialogHeader>
                 <form onSubmit={handleSubmitMaterial} className="space-y-4">
