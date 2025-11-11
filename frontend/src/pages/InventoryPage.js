@@ -141,10 +141,8 @@ const InventoryPage = () => {
                 </form>
               </DialogContent>
             </Dialog>
+            <Button variant="outline" onClick={() => setIsTxnDialogOpen(true)} data-testid="record-txn-btn"><TrendingDown className="w-4 h-4 mr-2" /> Record Transaction</Button>
             <Dialog open={isTxnDialogOpen} onOpenChange={setIsTxnDialogOpen}>
-              <DialogTrigger asChild>
-                <Button variant="outline" data-testid="record-txn-btn"><TrendingDown className="w-4 h-4 mr-2" /> Record Transaction</Button>
-              </DialogTrigger>
               <DialogContent>
                 <DialogHeader><DialogTitle>Record Stock Transaction</DialogTitle></DialogHeader>
                 <form onSubmit={handleSubmitTransaction} className="space-y-4">
