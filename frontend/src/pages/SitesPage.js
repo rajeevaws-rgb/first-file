@@ -103,10 +103,8 @@ const SitesPage = () => {
             <h1 className="text-3xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Sites Management</h1>
             <p className="text-gray-600 mt-1">Manage all ground locations</p>
           </div>
+          <Button onClick={() => setIsDialogOpen(true)} data-testid="add-site-btn"><Plus className="w-4 h-4 mr-2" /> Add Site</Button>
           <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>
-            <DialogTrigger asChild>
-              <Button data-testid="add-site-btn"><Plus className="w-4 h-4 mr-2" /> Add Site</Button>
-            </DialogTrigger>
             <DialogContent className="max-w-2xl">
               <DialogHeader>
                 <DialogTitle>{editingSite ? 'Edit Site' : 'Add New Site'}</DialogTitle>
