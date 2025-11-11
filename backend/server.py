@@ -775,6 +775,11 @@ async def update_maintenance_job(job_id: str, job_data: dict):
         job['created_at'] = datetime.fromisoformat(job['created_at'])
     return job
 
+@api_router.delete("/maintenance-jobs/{job_id}")
+async def delete_maintenance_job(job_id: str):
+    await db.maintenance_jobs.delete_one({"id": job_id})
+    return {"message": "Job deleted"}
+
 # VENDORS
 @api_router.post("/vendors", response_model=Vendor)
 async def create_vendor(vendor_data: VendorCreate):
