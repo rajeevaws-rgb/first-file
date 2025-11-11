@@ -14,7 +14,7 @@ import FertilizerPage from '@/pages/FertilizerPage';
 import WeeklyPlanPage from '@/pages/WeeklyPlanPage';
 import MaintenancePage from '@/pages/MaintenancePageFull';
 import VendorsPage from '@/pages/VendorsPageFull';\nimport UsersPage from '@/pages/UsersPage';
-import PurchaseOrdersPage from '@/pages/PurchaseOrdersPage';
+import PurchaseOrdersPage from '@/pages/PurchaseOrdersPageFull';
 import ReportsPage from '@/pages/ReportsPage';
 import SettingsPage from '@/pages/SettingsPage';
 import ManagerDashboard from '@/pages/ManagerDashboard';
