@@ -157,10 +157,10 @@ const SitesPage = () => {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Assign Manager</label>
-                  <Select value={formData.manager_id} onValueChange={(value) => setFormData({ ...formData, manager_id: value })}>
+                  <Select value={formData.manager_id || 'unassigned'} onValueChange={(value) => setFormData({ ...formData, manager_id: value === 'unassigned' ? '' : value })}>
                     <SelectTrigger data-testid="site-manager-select"><SelectValue placeholder="Select manager" /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Unassigned</SelectItem>
+                      <SelectItem value="unassigned">Unassigned</SelectItem>
                       {managers.map(m => (<SelectItem key={m.id} value={m.id}>{m.full_name}</SelectItem>))}
                     </SelectContent>
                   </Select>
