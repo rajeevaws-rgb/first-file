@@ -148,19 +148,19 @@ const InventoryPage = () => {
                 <form onSubmit={handleSubmitTransaction} className="space-y-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Site *</label>
-                    <Select value={txnData.site_id || selectedSite} onValueChange={(value) => setTxnData({ ...txnData, site_id: value })}>
+                    <Select value={txnData.site_id || selectedSite || 'select-site'} onValueChange={(value) => setTxnData({ ...txnData, site_id: value })}>
                       <SelectTrigger data-testid="txn-site-select"><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        {sites.map(s => (<SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>))}
+                        {sites.length > 0 ? sites.map(s => (<SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)) : <SelectItem value="select-site" disabled>No sites available</SelectItem>}
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Material *</label>
-                    <Select value={txnData.item_id} onValueChange={(value) => setTxnData({ ...txnData, item_id: value })}>
+                    <Select value={txnData.item_id || 'select-material'} onValueChange={(value) => setTxnData({ ...txnData, item_id: value })}>
                       <SelectTrigger data-testid="txn-item-select"><SelectValue placeholder="Select material" /></SelectTrigger>
                       <SelectContent>
-                        {materials.map(m => (<SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>))}
+                        {materials.length > 0 ? materials.map(m => (<SelectItem key={m.id} value={m.id}>{m.name}</SelectItem>)) : <SelectItem value="select-material" disabled>No materials available</SelectItem>}
                       </SelectContent>
                     </Select>
                   </div>
