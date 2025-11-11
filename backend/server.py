@@ -795,6 +795,11 @@ async def update_vendor(vendor_id: str, vendor_data: dict):
         vendor['created_at'] = datetime.fromisoformat(vendor['created_at'])
     return vendor
 
+@api_router.delete("/vendors/{vendor_id}")
+async def delete_vendor(vendor_id: str):
+    await db.vendors.delete_one({"id": vendor_id})
+    return {"message": "Vendor deleted"}
+
 # PURCHASE ORDERS
 @api_router.post("/purchase-orders", response_model=PurchaseOrder)
 async def create_purchase_order(po_data: PurchaseOrderCreate, user=Depends(get_current_user)):
