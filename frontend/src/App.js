@@ -12,7 +12,7 @@ import SitesPage from '@/pages/SitesPage';
 import InventoryPage from '@/pages/InventoryPage';
 import FertilizerPage from '@/pages/FertilizerPage';
 import WeeklyPlanPage from '@/pages/WeeklyPlanPage';
-import MaintenancePage from '@/pages/MaintenancePage';
+import MaintenancePage from '@/pages/MaintenancePageFull';
 import VendorsPage from '@/pages/VendorsPageFull';\nimport UsersPage from '@/pages/UsersPage';
 import PurchaseOrdersPage from '@/pages/PurchaseOrdersPage';
 import ReportsPage from '@/pages/ReportsPage';
