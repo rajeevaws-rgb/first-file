@@ -848,6 +848,11 @@ async def update_purchase_order(po_id: str, po_data: dict):
         po['created_at'] = datetime.fromisoformat(po['created_at'])
     return po
 
+@api_router.delete("/purchase-orders/{po_id}")
+async def delete_purchase_order(po_id: str):
+    await db.purchase_orders.delete_one({"id": po_id})
+    return {"message": "Purchase order deleted"}
+
 # ALERTS
 @api_router.get("/alerts", response_model=List[Alert])
 async def get_alerts(site_id: Optional[str] = None, status: Optional[str] = None):
