@@ -744,6 +744,11 @@ async def update_maintenance_asset(asset_id: str, asset_data: dict):
         asset['created_at'] = datetime.fromisoformat(asset['created_at'])
     return asset
 
+@api_router.delete("/maintenance-assets/{asset_id}")
+async def delete_maintenance_asset(asset_id: str):
+    await db.maintenance_assets.delete_one({"id": asset_id})
+    return {"message": "Asset deleted"}
+
 # MAINTENANCE JOBS
 @api_router.post("/maintenance-jobs", response_model=MaintenanceJob)
 async def create_maintenance_job(job_data: MaintenanceJobCreate):
