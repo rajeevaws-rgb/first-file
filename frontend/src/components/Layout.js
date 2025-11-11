@@ -102,9 +102,7 @@ const Layout = ({ children }) => {
       <div className="flex-1 flex flex-col min-h-screen">
         {/* Mobile Header */}
         <header className="lg:hidden bg-white border-b px-4 py-3 flex items-center justify-between sticky top-0 z-10">
-          <SheetTrigger asChild onClick={() => setMobileMenuOpen(true)}>
-            <Button variant="ghost" size="sm"><Menu className="w-5 h-5" /></Button>
-          </SheetTrigger>
+          <Button variant="ghost" size="sm" onClick={() => setMobileMenuOpen(true)}><Menu className="w-5 h-5" /></Button>
           <h1 className="font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Smart Grounds OS</h1>
           <div className="w-8"></div>
         </header>
