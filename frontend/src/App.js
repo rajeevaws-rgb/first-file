@@ -82,6 +82,7 @@ function App() {
           <Route path="/purchase-orders" element={user ? <PurchaseOrdersPage /> : <Navigate to="/login" />} />
           <Route path="/reports" element={user ? <ReportsPage /> : <Navigate to="/login" />} />
           <Route path="/settings" element={user ? <SettingsPage /> : <Navigate to="/login" />} />
+          <Route path="/users" element={user ? <UsersPage /> : <Navigate to="/login" />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" expand={true} richColors />
