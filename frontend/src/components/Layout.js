@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/App';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { LayoutDashboard, MapPin, Package, Sprout, Calendar, Wrench, Users, ShoppingCart, FileText, Settings, LogOut, Menu, ChevronRight } from 'lucide-react';
+import { LayoutDashboard, MapPin, Package, Sprout, Calendar, Wrench, Users, ShoppingCart, FileText, Settings, LogOut, Menu, ChevronRight, Upload } from 'lucide-react';
 
 const Layout = ({ children }) => {
   const { user, logout } = useContext(AuthContext);
