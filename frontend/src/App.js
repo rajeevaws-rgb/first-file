@@ -84,6 +84,7 @@ function App() {
           <Route path="/reports" element={user ? <ReportsPage /> : <Navigate to="/login" />} />
           <Route path="/settings" element={user ? <SettingsPage /> : <Navigate to="/login" />} />
           <Route path="/users" element={user ? <UsersPage /> : <Navigate to="/login" />} />
+          <Route path="/excel-import" element={user && user.role === 'admin' ? <ExcelImportPage /> : <Navigate to="/" />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" expand={true} richColors />
