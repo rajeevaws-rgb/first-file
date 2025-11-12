@@ -913,6 +913,67 @@ async def upload_image(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# EXCEL IMPORT
+@api_router.post("/import-excel")
+async def import_excel(file: UploadFile = File(...)):
+    try:
+        import openpyxl
+        import io
+        
+        # Read file
+        contents = await file.read()
+        wb = openpyxl.load_workbook(io.BytesIO(contents))
+        
+        results = {
+            "sites_imported": 0,
+            "materials_imported": 0,
+            "transactions_imported": 0,
+            "fertilizer_plans_imported": 0
+        }
+        
+        # Import sites from first sheet if exists
+        if len(wb.sheetnames) > 0:
+            ws = wb[wb.sheetnames[0]]
+            for row in ws.iter_rows(min_row=2, values_only=True):
+                if row[0]:  # Has site name
+                    site = Site(
+                        name=str(row[0]),
+                        type="main" if "training" not in str(row[0]).lower() else "training",
+                        region="north",
+                        address=str(row[3]) if len(row) > 3 and row[3] else "Address TBD"
+                    )
+                    # Check if exists
+                    existing = await db.sites.find_one({"name": site.name}, {"_id": 0})
+                    if not existing:
+                        doc = site.model_dump()
+                        doc['created_at'] = doc['created_at'].isoformat()
+                        await db.sites.insert_one(doc)
+                        results["sites_imported"] += 1
+        
+        # Import materials from second sheet if exists
+        if len(wb.sheetnames) > 1:
+            ws = wb[wb.sheetnames[1]]
+            for row in ws.iter_rows(min_row=2, values_only=True):
+                if row[0]:  # Has item name
+                    material = Material(
+                        name=str(row[0]),
+                        category="fertilizer",
+                        unit=str(row[2]) if len(row) > 2 and row[2] else "kg",
+                        reorder_level=float(row[3]) if len(row) > 3 and row[3] and isinstance(row[3], (int, float)) else 10,
+                        rate_per_unit=float(row[4]) if len(row) > 4 and row[4] and isinstance(row[4], (int, float)) else 0
+                    )
+                    # Check if exists
+                    existing = await db.materials.find_one({"name": material.name}, {"_id": 0})
+                    if not existing:
+                        doc = material.model_dump()
+                        doc['created_at'] = doc['created_at'].isoformat()
+                        await db.materials.insert_one(doc)
+                        results["materials_imported"] += 1
+        
+        return results
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Import failed: {str(e)}")
+
 # Include router
 app.include_router(api_router)
 
