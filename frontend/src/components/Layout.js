@@ -46,7 +46,7 @@ const Layout = ({ children }) => {
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-1">
-        {menuItems.map((item) => {
+        {menuItems.filter(item => !item.adminOnly || user?.role === 'admin').map((item) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.path;
           return (
