@@ -18,6 +18,7 @@ const Layout = ({ children }) => {
     { icon: Sprout, label: 'Fertilizer', path: '/fertilizer' },
     { icon: Calendar, label: 'Weekly Plan', path: '/weekly-plan' },
     { icon: Wrench, label: 'Maintenance', path: '/maintenance' },
+    { icon: Upload, label: 'Excel Import', path: '/excel-import', adminOnly: true },
     { icon: Users, label: 'Users', path: '/users' },
     { icon: Users, label: 'Vendors', path: '/vendors' },
     { icon: ShoppingCart, label: 'Purchase Orders', path: '/purchase-orders' },
