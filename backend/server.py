@@ -975,6 +975,9 @@ async def import_excel(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Import failed: {str(e)}")
 
+# Initialize daily tasks routes
+init_daily_tasks_routes(api_router, db)
+
 # Include router
 app.include_router(api_router)
 
