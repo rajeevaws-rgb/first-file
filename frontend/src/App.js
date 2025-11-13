@@ -79,7 +79,7 @@ function App() {
           <Route path="/sites" element={user ? <SitesPage /> : <Navigate to="/login" />} />
           <Route path="/inventory" element={user ? <InventoryPage /> : <Navigate to="/login" />} />
           <Route path="/fertilizer" element={user ? <FertilizerPage /> : <Navigate to="/login" />} />
-          <Route path="/weekly-plan" element={user ? <WeeklyPlanPage /> : <Navigate to="/login" />} />
+          <Route path="/weekly-plan" element={user ? (user.role === 'manager' ? <WeeklyPlanManagerView /> : <WeeklyPlanPage />) : <Navigate to="/login" />} />
           <Route path="/maintenance" element={user ? <MaintenancePage /> : <Navigate to="/login" />} />
           <Route path="/vendors" element={user ? <VendorsPage /> : <Navigate to="/login" />} />
           <Route path="/purchase-orders" element={user ? <PurchaseOrdersPage /> : <Navigate to="/login" />} />
