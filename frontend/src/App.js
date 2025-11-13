@@ -12,6 +12,7 @@ import SitesPage from '@/pages/SitesPage';
 import InventoryPage from '@/pages/InventoryPage';
 import FertilizerPage from '@/pages/FertilizerPage';
 import WeeklyPlanPage from '@/pages/WeeklyPlanPageFull';
+import WeeklyPlanManagerView from '@/pages/WeeklyPlanManagerView';
 import ExcelImportPage from '@/pages/ExcelImportPage';
 import MaintenancePage from '@/pages/MaintenancePageFull';
 import VendorsPage from '@/pages/VendorsPageFull';
