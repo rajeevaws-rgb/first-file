@@ -68,25 +68,44 @@ function App() {
     );
   }
 
+  // Strict role-based routing - Managers can ONLY access weekly-plan
+  const isManager = user?.role === 'manager';
+  const isAdmin = user?.role === 'admin';
+
   return (
     <AuthContext.Provider value={{ user, token, login, logout }}>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={!user ? <LoginPage /> : <Navigate to="/" />} />
-          <Route path="/" element={user ? (
-            user.role === 'admin' || user.role === 'finance' || user.role === 'viewer' ? <AdminDashboard /> : <ManagerDashboard />
-          ) : <Navigate to="/login" />} />
-          <Route path="/sites" element={user ? <SitesPage /> : <Navigate to="/login" />} />
-          <Route path="/inventory" element={user ? <InventoryPage /> : <Navigate to="/login" />} />
-          <Route path="/fertilizer" element={user ? <FertilizerPage /> : <Navigate to="/login" />} />
-          <Route path="/weekly-plan" element={user ? (user.role === 'manager' ? <WeeklyPlanManagerView /> : <WeeklyPlanPage />) : <Navigate to="/login" />} />
-          <Route path="/maintenance" element={user ? <MaintenancePage /> : <Navigate to="/login" />} />
-          <Route path="/vendors" element={user ? <VendorsPage /> : <Navigate to="/login" />} />
-          <Route path="/purchase-orders" element={user ? <PurchaseOrdersPage /> : <Navigate to="/login" />} />
-          <Route path="/reports" element={user ? <ReportsPage /> : <Navigate to="/login" />} />
-          <Route path="/settings" element={user ? <SettingsPage /> : <Navigate to="/login" />} />
-          <Route path="/users" element={user ? <UsersPage /> : <Navigate to="/login" />} />
-          <Route path="/excel-import" element={user && user.role === 'admin' ? <ExcelImportPage /> : <Navigate to="/" />} />
+          <Route path="/login" element={!user ? <LoginPage /> : <Navigate to={isManager ? "/weekly-plan" : "/"} />} />
+          
+          {/* Manager Routes - ONLY Weekly Plan */}
+          {isManager && (
+            <>
+              <Route path="/weekly-plan" element={<WeeklyPlanManagerView />} />
+              <Route path="*" element={<Navigate to="/weekly-plan" />} />
+            </>
+          )}
+          
+          {/* Admin Routes - Full Access */}
+          {!isManager && user && (
+            <>
+              <Route path="/" element={<AdminDashboard />} />
+              <Route path="/sites" element={<SitesPage />} />
+              <Route path="/inventory" element={<InventoryPage />} />
+              <Route path="/fertilizer" element={<FertilizerPage />} />
+              <Route path="/weekly-plan" element={<WeeklyPlanPage />} />
+              <Route path="/maintenance" element={<MaintenancePage />} />
+              <Route path="/vendors" element={<VendorsPage />} />
+              <Route path="/purchase-orders" element={<PurchaseOrdersPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/users" element={<UsersPage />} />
+              <Route path="/excel-import" element={isAdmin ? <ExcelImportPage /> : <Navigate to="/" />} />
+            </>
+          )}
+          
+          {/* Redirect to login if no user */}
+          {!user && <Route path="*" element={<Navigate to="/login" />} />}
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" expand={true} richColors />
