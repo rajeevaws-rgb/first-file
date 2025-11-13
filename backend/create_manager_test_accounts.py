@@ -20,9 +20,10 @@ async def create_test_managers():
     
     # Get sites for assignment
     sites = await db.sites.find({}, {"_id": 0}).to_list(100)
+    print(f"Found {len(sites)} sites in database\n")
     
     if len(sites) < 3:
-        print("⚠️  Need at least 3 sites. Creating test sites...")
+        print("⚠️  Need at least 3 sites. Creating additional test sites...")
         # Create test sites
         test_sites = [
             {"id": str(uuid.uuid4()), "name": "Ground A", "type": "main", "region": "north", "address": "Location A", "status": "active", "created_at": datetime.now(timezone.utc).isoformat()},
