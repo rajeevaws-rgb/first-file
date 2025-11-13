@@ -82,8 +82,8 @@ async def create_test_managers():
     print(f"   OTP: 123456")
     print(f"   Sites: {', '.join([s['name'] for s in manager2_sites])}\n")
     
-    # Manager 3: Ground C
-    manager3_sites = [s for s in sites if s['name'] == 'Ground C'][:1]
+    # Manager 3: Fourth site
+    manager3_sites = sites[3:4] if len(sites) >= 4 else []
     manager3 = {
         "id": str(uuid.uuid4()),
         "full_name": "Test Manager 3",
