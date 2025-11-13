@@ -35,8 +35,8 @@ async def create_test_managers():
         sites = test_sites
         print("✅ Created 4 test sites\n")
     
-    # Manager 1: Ground A & Training Ground A
-    manager1_sites = [s for s in sites if 'Ground A' in s['name']][:2]
+    # Manager 1: First 2 sites
+    manager1_sites = sites[:2] if len(sites) >= 2 else sites[:1]
     manager1 = {
         "id": str(uuid.uuid4()),
         "full_name": "Test Manager 1",
