@@ -15,6 +15,7 @@ from enum import Enum
 import cloudinary
 import cloudinary.uploader
 from daily_tasks_routes import init_routes as init_daily_tasks_routes
+from weekly_plan_system import init_routes as init_weekly_plan_routes
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
