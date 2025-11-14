@@ -979,6 +979,9 @@ async def import_excel(file: UploadFile = File(...)):
 # Initialize daily tasks routes
 init_daily_tasks_routes(api_router, db)
 
+# Initialize weekly plan system routes
+init_weekly_plan_routes(api_router, db)
+
 # Include router
 app.include_router(api_router)
 
