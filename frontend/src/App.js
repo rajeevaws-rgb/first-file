@@ -93,7 +93,7 @@ function App() {
               <Route path="/sites" element={<SitesPage />} />
               <Route path="/inventory" element={<InventoryPage />} />
               <Route path="/fertilizer" element={<FertilizerPage />} />
-              <Route path="/weekly-plan" element={<WeeklyPlanPage />} />
+              <Route path="/weekly-plan" element={<AdminWeeklyPlanUpload />} />
               <Route path="/maintenance" element={<MaintenancePage />} />
               <Route path="/vendors" element={<VendorsPage />} />
               <Route path="/purchase-orders" element={<PurchaseOrdersPage />} />
